@@ -20,7 +20,12 @@ import { GetCustomerByIdUseCase } from "./application/use-cases/Customer/get-cus
 import { UpdateCustomerUseCase } from "./application/use-cases/Customer/update-customer.usecase";
 import { DeleteCustomerUseCase } from "./application/use-cases/Customer/delete-customer.usecase";
 
+import { cors } from "@elysiajs/cors"; // 🔹 Importación del plugin de CORS
+
 const server = new Elysia();
+
+// Propósito: Habilita el middleware de CORS para permitir que el navegador web (Chrome) acepte el intercambio de datos desde el frontend.
+server.use(cors()); 
 
 // 🔹 1. Repositories
 const productRepository = new ProductRepositoryImpl();
